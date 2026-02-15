@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Workout Tracker</title>
+</head>
+
+<body>
+    <h1>Workout Tracker</h1>
+
+    <form method="POST">
+        <input type="text" name="workout" placeholder="Workout name" required>
+        <input type="number" name="duration" placeholder="Duration (minutes)" required>
+        <button type="submit">Add Workout</button>
+    </form>
+
+    <h2>Workouts</h2>
+    <ul>
+        {% for w in workouts %}
+        <li>{{ w.workout }} - {{ w.duration }} minutes</li>
+        {% endfor %}
+    </ul>
+</body>
+
+</html>

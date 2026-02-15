@@ -1,0 +1,33 @@
+- hosts: gitlab_runner
+  become: yes
+
+  tasks:
+    - name: Update apt cache
+      apt:
+        update_cache: yes
+
+    - name: Install dependencies
+      apt:
+        name:
+          - docker.io
+          - curl
+        state: present
+
+    - name: Add ubuntu user to docker group
+      user:
+        name: ubuntu
+        groups: docker
+        append: yes
+
+    - name: Add GitLab Runner repository
+      shell: |
+        curl -L https://packages.gitlab.com/install/repositories/runner/gitlab-runner/script.deb.sh | bash
+
+    - name: Update apt after adding repo
+      apt:
+        update_cache: yes
+
+    - name: Install GitLab Runner
+      apt:
+        name: gitlab-runner
+        state: present
