@@ -1,0 +1,13 @@
+stages:
+  - deploy
+
+deploy-app:
+  stage: deploy
+  tags:
+    - shell
+
+  script:
+    - docker build -t workout-app .
+    - docker stop workout || true
+    - docker rm workout || true
+    - docker run -d -p 80:8000 --name workout --restart unless-stopped workout-app
